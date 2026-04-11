@@ -32,4 +32,5 @@ Valkey
 |이름|github|
 |------|---|
 |강대명|https://github.com/charsyam|
+|김지윤|https://github.com/thecoldestm0ment|
 
