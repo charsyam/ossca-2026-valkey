@@ -7860,4 +7860,8 @@ int parseExtendedCommandArgumentsOrReply(client *c, int command_type, int start_
     return C_OK;
 }
 
+void echoLeejaeyeonCommand(client *c) {
+    addReplyBulk(c, c->argv[1]);
+}
+
 /* The End */
