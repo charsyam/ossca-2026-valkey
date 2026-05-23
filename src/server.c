@@ -4979,6 +4979,12 @@ void echoCommand(client *c) {
     addReplyBulk(c, c->argv[1]);
 }
 
+void echoYejinCommand(client *c) {
+    sds result = sdsempty();
+    result = sdscatfmt(result, "echo2_%S", objectGetVal(c->argv[1]));
+    addReplyBulkSds(c, result);
+}
+
 void timeCommand(client *c) {
     addReplyArrayLen(c, 2);
     addReplyBulkLongLong(c, server.unixtime);
