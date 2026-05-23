@@ -4980,7 +4980,9 @@ void echoCommand(client *c) {
 }
 
 void echoYejinCommand(client *c) {
-    addReplyBulk(c, c->argv[1]);
+    sds result = sdsempty();
+    result = sdscatfmt(result, "echo2_%S", objectGetVal(c->argv[1]));
+    addReplyBulkSds(c, result);
 }
 
 void timeCommand(client *c) {
