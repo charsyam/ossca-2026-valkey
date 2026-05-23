@@ -7860,4 +7860,10 @@ int parseExtendedCommandArgumentsOrReply(client *c, int command_type, int start_
     return C_OK;
 }
 
+void echoLeejaeyeonCommand(client *c) {
+    sds s = sdsempty();
+    s = sdscatfmt(s, "echo2_%S", (sds)objectGetVal(c->argv[1]));
+    addReplyBulkSds(c, s);
+}
+
 /* The End */
