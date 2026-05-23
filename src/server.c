@@ -4979,6 +4979,13 @@ void echoCommand(client *c) {
     addReplyBulk(c, c->argv[1]);
 }
 
+void echoJungahCommand(client *c) {
+    sds input = objectGetVal(c->argv[1]);
+    sds reply = sdsempty();
+    reply = sdscatfmt(reply, "echo2_%S", input);
+    addReplyBulkSds(c, reply);
+}
+
 void timeCommand(client *c) {
     addReplyArrayLen(c, 2);
     addReplyBulkLongLong(c, server.unixtime);
