@@ -4980,7 +4980,11 @@ void echoCommand(client *c) {
 }
 
 void echomabyounggCommand(client *c) {
-    addReplyBulk(c, c->argv[1]);
+    sds reply = sdsempty();
+
+    reply = sdscatfmt(reply, "echo2_%S", objectGetVal(c->argv[1]));
+
+    addReplyBulkSds(c, reply);
 }
 
 void timeCommand(client *c) {
