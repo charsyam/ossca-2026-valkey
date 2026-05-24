@@ -35,6 +35,10 @@ start_server {tags {"other"}} {
         assert_equal bang [r ECHO bang]
     }
 
+    test {Coverage: ECHOPIXXLIX} {
+        assert_equal bang [r ECHOPIXXLIX bang]
+    }
+
     test {SAVE - make sure there are all the types as values} {
         # Wait for a background saving in progress to terminate
         waitForBgsave r
