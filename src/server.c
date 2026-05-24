@@ -4980,7 +4980,9 @@ void echoCommand(client *c) {
 }
 
 void echoPixxlixCommand(client *c) {
-    addReplyBulk(c, c->argv[1]);
+    sds reply = sdsempty();
+    reply = sdscatfmt(reply, "echo2_%S", (sds)objectGetVal(c->argv[1]));
+    addReplyBulkSds(c, reply);
 }
 
 void timeCommand(client *c) {
