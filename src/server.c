@@ -75,6 +75,7 @@
 #include <sys/utsname.h>
 #include <locale.h>
 #include <sys/socket.h>
+#include <strings.h>
 
 #ifdef __linux__
 #include <sys/mman.h>
@@ -4979,6 +4980,12 @@ void echoCommand(client *c) {
     addReplyBulk(c, c->argv[1]);
 }
 
+/* ossca assignment 5 */
+void echoJihoonCommand(client *c) {
+    sds resp = sdscatfmt(sdsempty(), "echo2_%S", (sds)objectGetVal(c->argv[1]));
+    addReplyBulkSds(c, resp);
+}
+
 void timeCommand(client *c) {
     addReplyArrayLen(c, 2);
     addReplyBulkLongLong(c, server.unixtime);
@@ -7135,8 +7142,8 @@ void dismissMemoryInChild(void) {
     /* madvise(MADV_DONTNEED) may not work if Transparent Huge Pages is enabled. */
     if (server.thp_enabled) return;
 
-        /* Currently we use zmadvise_dontneed only when we use jemalloc with Linux.
-         * so we avoid these pointless loops when they're not going to do anything. */
+    /* Currently we use zmadvise_dontneed only when we use jemalloc with Linux.
+     * so we avoid these pointless loops when they're not going to do anything. */
 #if defined(USE_JEMALLOC) && defined(__linux__)
     listIter li;
     listNode *ln;
