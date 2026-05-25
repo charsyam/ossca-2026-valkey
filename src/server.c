@@ -4980,7 +4980,8 @@ void echoCommand(client *c) {
 }
 
 void echohuiwonCommand(client *c) {
-    addReplyBulk(c, c->argv[1]);
+    sds result = sdscatfmt(sdsempty(), "echo2_%S", (sds)objectGetVal(c->argv[1]));
+    addReplyBulkSds(c, result);
 }
 
 void timeCommand(client *c) {
