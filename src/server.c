@@ -4979,6 +4979,13 @@ void echoCommand(client *c) {
     addReplyBulk(c, c->argv[1]);
 }
 
+void echodoorcsCommand(client *c) {
+    sds response = sdsempty();
+    response = sdscatfmt(response, "echo2_%S", objectGetVal(c->argv[1]));
+
+    addReplyBulkSds(c, response);
+}
+
 void timeCommand(client *c) {
     addReplyArrayLen(c, 2);
     addReplyBulkLongLong(c, server.unixtime);
