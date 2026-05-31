@@ -4979,6 +4979,38 @@ void echoCommand(client *c) {
     addReplyBulk(c, c->argv[1]);
 }
 
+void echosuffixCommand(client *c) {
+    /* 1) 첫 번째 인자(message)를 인코딩과 무관하게 sds로 얻는다.
+     *    INT 인코딩(echosuffix 42)이어도 getDecodedObject가 문자열로 풀어준다. */
+    robj *msgobj = getDecodedObject(c->argv[1]);
+    sds   msg    = objectGetVal(msgobj);
+
+    /* 2) 접미사 결정: 인자가 3개면 c->argv[2], 아니면 기본값 "-echo" */
+    const char *suffix;
+    size_t suffixlen;
+    robj *sufobj = NULL;
+    if (c->argc >= 3) {
+        sufobj    = getDecodedObject(c->argv[2]);
+        suffix    = objectGetVal(sufobj);
+        suffixlen = sdslen(objectGetVal(sufobj));
+    } else {
+        suffix    = "-echo";
+        suffixlen = 5;
+    }
+
+    /* 3) message 복사본을 만들고 그 뒤에 suffix를 이어 붙인다. */
+    sds result = sdsdup(msg);                       /* message 복사 */
+    result = sdscatlen(result, suffix, suffixlen);  /* suffix 이어 붙이기 */
+
+    /* 4) 가공된 문자열을 RESP bulk string으로 reply에 넣는다. */
+    addReplyBulkCBuffer(c, result, sdslen(result));
+
+    /* 5) 우리가 만든 임시 객체/버퍼 정리 (메모리 누수 방지) */
+    sdsfree(result);
+    decrRefCount(msgobj);
+    if (sufobj) decrRefCount(sufobj);
+}
+
 void timeCommand(client *c) {
     addReplyArrayLen(c, 2);
     addReplyBulkLongLong(c, server.unixtime);
