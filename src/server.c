@@ -7860,4 +7860,9 @@ int parseExtendedCommandArgumentsOrReply(client *c, int command_type, int start_
     return C_OK;
 }
 
+/* 아래를 추가 */
+void echomyidCommand(client *c) {
+    addReplyBulk(c, c->argv[1]);
+}
+
 /* The End */
