@@ -1,0 +1,34 @@
+{
+    "ECHOSUFFIX": {
+        "summary": "Returns the message with a suffix appended (default '-echo').",
+        "complexity": "O(N) where N is the length of the message",
+        "group": "connection",
+        "since": "1.0.0",
+        "arity": -2,
+        "function": "echosuffixCommand",
+        "command_flags": [
+            "LOADING",
+            "STALE",
+            "FAST"
+        ],
+        "acl_categories": [
+            "CONNECTION",
+            "FAST"
+        ],
+        "reply_schema": {
+            "description": "The message with the suffix appended",
+            "type": "string"
+        },
+        "arguments": [
+            {
+                "name": "message",
+                "type": "string"
+            },
+            { 
+                "name": "suffix",
+                "type": "string", 
+                "optional": true 
+            }
+        ]
+    }
+}
