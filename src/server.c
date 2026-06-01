@@ -4979,11 +4979,20 @@ void echoCommand(client *c) {
     addReplyBulk(c, c->argv[1]);
 }
 
+void echoblueCommand(client *c) {
+    robj *obj = getDecodedObject(c->argv[1]);
+    sds result = sdscatfmt(sdsempty(), "echo2_%s", (char *)objectGetVal(obj));
+    addReplyBulkCBuffer(c, result, sdslen(result));
+    sdsfree(result);
+    decrRefCount(obj);
+}
+
 void timeCommand(client *c) {
     addReplyArrayLen(c, 2);
     addReplyBulkLongLong(c, server.unixtime);
     addReplyBulkLongLong(c, server.ustime - ((long long)server.unixtime) * 1000000);
 }
+
 
 typedef struct replyFlagNames {
     uint64_t flag;
